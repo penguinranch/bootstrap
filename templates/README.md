@@ -32,6 +32,7 @@ Here's what was installed and why:
 │   ├── dependabot.yml        #    Grouped, cooled-down dependency update PRs
 │   └── workflows/
 │       ├── ci.yml            #    CI pipeline (runs on PRs and pushes to main)
+│       ├── dependabot-auto-merge.yml #  Merges patch and minor Dependabot PRs once required checks pass
 │       ├── devcontainer.yml  #    Builds the devcontainer when it changes (tests Dependabot bumps)
 │       ├── pr-title.yml      #    Conventional Commits check on the PR title
 │       └── security.yml      #    Trivy security scanning (push, PR, weekly)
@@ -128,6 +129,7 @@ The hooks and workflows only advise until GitHub enforces them. Once the repo is
 1. Go to **Settings → Rules → Rulesets**, open the **New ruleset** dropdown, click **Import a ruleset**, and open `.github/rulesets/main.json`. It blocks force pushes and deletion of `main`, and makes the `build`, `Trivy Security Scan` and `pr-title` jobs required, so every change lands through a PR that passed them.
 2. If you rename a job or add one that should gate merges, edit the ruleset's required checks to match. A required check that no workflow reports blocks every merge.
 3. In **Settings → Advanced Security**, turn on Dependabot alerts, secret scanning and push protection.
+4. In **Settings → General → Pull Requests**, turn on **Allow auto-merge**. `dependabot-auto-merge.yml` then merges Dependabot's patch and minor PRs once the required checks pass. Major bumps wait for you. Until the ruleset from step 1 is active the workflow skips the merge, and with the ruleset active but this setting off its job fails on each Dependabot PR. Delete the workflow if you want to review every bump yourself.
 
 ### 5. Build Something Great
 

@@ -28,6 +28,7 @@ IDENTICAL_PAIRS=(
     .markdownlint-cli2.jsonc
     .github/workflows/security.yml
     .github/workflows/pr-title.yml
+    .github/workflows/dependabot-auto-merge.yml
 )
 
 for rel in "${IDENTICAL_PAIRS[@]}"; do
