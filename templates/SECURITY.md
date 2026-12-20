@@ -35,4 +35,6 @@ This project includes several security-by-default features:
 - Commits get SSH-signed once you give `make setup` a key and an SSH agent is reachable. If the agent wasn't reachable at setup time, unlock it and run `make doctor`.
 - Dependabot opens PRs to keep dependencies current (turn on GitHub's Dependabot alerts, a repo setting, for vulnerability monitoring).
 - Trivy scans the repo filesystem for CRITICAL/HIGH vulnerabilities on pushes and PRs to `main`.
+- Trivy does not report advisories for every ecosystem. It reported none for Hex (Elixir) when checked on 2026-12-20. An Elixir project must add `mix hex.audit` to the security workflow.
+- A failed scan blocks a merge only when its job is a required status check. Add the jobs of the Security Scan and CI Pipeline workflows as required checks in the branch protection for `main`, a repo setting.
 - Pre-commit hooks scan for secrets and run lint before every commit.

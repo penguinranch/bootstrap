@@ -1,5 +1,12 @@
 version: 2
 updates:
+  # Every entry carries the same two settings, and an entry you add should too:
+  #   groups:   one PR per ecosystem per week. Ungrouped PRs that touch the same
+  #             lockfile conflict with each other as each one merges.
+  #   cooldown: a release must be a week old before it is proposed, so one that
+  #             is pulled or flagged in its first days never reaches a PR.
+  #             Security updates ignore the cooldown and still arrive at once.
+
   # For the project's own dependencies, at the repo root. Uncomment it once the
   # project has a package.json: registering an ecosystem for a directory with no
   # manifest makes Dependabot error on every scan.
@@ -7,12 +14,18 @@ updates:
   #   directory: '/'
   #   schedule:
   #     interval: 'weekly'
+  #   groups:
+  #     npm-dependencies:
+  #       patterns:
+  #         - '*'
+  #   cooldown:
+  #     default-days: 7
 
   # Separate from the entry above, and already active: the local MCP (Model
   # Context Protocol) servers are pinned in .mcp/package.json, and .mcp.json
   # launches them from .mcp/node_modules, so a merged bump needs no other edit.
-  # One grouped PR, and a Conventional Commits prefix because the commit-msg
-  # hook enforces that format.
+  # A Conventional Commits prefix because the commit-msg hook enforces that
+  # format.
   - package-ecosystem: 'npm'
     directory: '/.mcp'
     schedule:
@@ -22,6 +35,8 @@ updates:
       mcp-servers:
         patterns:
           - '*'
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: 'chore'
 
@@ -29,11 +44,32 @@ updates:
     directory: '/'
     schedule:
       interval: 'weekly'
+    groups:
+      actions:
+        patterns:
+          - '*'
+    cooldown:
+      default-days: 7
+
   - package-ecosystem: 'docker'
     directory: '/.devcontainer'
     schedule:
       interval: 'weekly'
+    groups:
+      docker-images:
+        patterns:
+          - '*'
+    cooldown:
+      default-days: 7
+
+  # each bump regenerates the whole lock file, so per-feature PRs collide
   - package-ecosystem: 'devcontainers'
     directory: '/'
     schedule:
       interval: 'weekly'
+    groups:
+      devcontainer-features:
+        patterns:
+          - '*'
+    cooldown:
+      default-days: 7

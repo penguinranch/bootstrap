@@ -27,9 +27,10 @@ Here's what was installed and why:
 │   │   └── feature_request.md #   Feature request template
 │   ├── CODEOWNERS            #    Auto-assigns reviewers for critical paths
 │   ├── PULL_REQUEST_TEMPLATE.md  # Standardized PR checklist
-│   ├── dependabot.yml        #    Automated dependency version updates
+│   ├── dependabot.yml        #    Grouped, cooled-down dependency update PRs
 │   └── workflows/
 │       ├── ci.yml            #    CI pipeline (runs on PRs and pushes to main)
+│       ├── devcontainer.yml  #    Builds the devcontainer when it changes (tests Dependabot bumps)
 │       └── security.yml      #    Trivy security scanning
 │
 ├── .githooks/                # 🪝 Git hooks (installed via make setup)
