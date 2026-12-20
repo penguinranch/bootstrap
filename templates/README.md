@@ -22,9 +22,9 @@ Here's what was installed and why:
 │
 ├── .github/                  # 🤖 GitHub automation
 │   ├── ISSUE_TEMPLATE/       #    Standardized issue forms
-│   │   ├── bug_report.md     #    Bug report template
+│   │   ├── bug_report.yml    #    Bug report form
 │   │   ├── config.yml        #    Issue chooser config
-│   │   └── feature_request.md #   Feature request template
+│   │   └── feature_request.yml #  Feature request form
 │   ├── CODEOWNERS            #    Auto-assigns reviewers for critical paths
 │   ├── PULL_REQUEST_TEMPLATE.md  # Standardized PR checklist
 │   ├── rulesets/
