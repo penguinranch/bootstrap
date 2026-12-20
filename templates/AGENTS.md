@@ -175,6 +175,7 @@ Work as an **orchestrator**: keep your own context window reserved for design de
 ## 📂 Directory Structure Reference
 
 - `/.devcontainer`: Environment definition and boot logic.
+- `/.gemini`: Gemini CLI project settings: the context file names and the MCP servers.
 - `/.githooks`: Git hooks. Secret scan + lint on pre-commit, Conventional Commits check on commit-msg.
 - `/.github`: CI workflows, issue templates, PR template, CODEOWNERS, and dependabot config.
 - `/.mcp`: The pinned local MCP servers, installed by `make ai-mcp`.

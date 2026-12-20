@@ -18,7 +18,7 @@ Here's what was installed and why:
 │   └── devcontainer-lock.json #   Pins devcontainer feature versions
 │
 ├── .gemini/                  # ♊ Gemini CLI project settings
-│   └── settings.json         #    MCP (Model Context Protocol) servers (mirrors .mcp.json)
+│   └── settings.json         #    Loads AGENTS.md as context, MCP (Model Context Protocol) servers (mirrors .mcp.json)
 │
 ├── .github/                  # 🤖 GitHub automation
 │   ├── ISSUE_TEMPLATE/       #    Standardized issue forms
