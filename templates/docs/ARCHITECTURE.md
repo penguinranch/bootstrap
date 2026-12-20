@@ -8,7 +8,7 @@
      update .devcontainer/, map commands in the Makefile, configure dependabot.yml,
      and record the choice in the Decision Log below. -->
 
-- **Core language:** [e.g., TypeScript on Node.js 24]
+- **Core language:** [e.g., TypeScript on Node.js 26]
 - **Frameworks:** [backend / frontend]
 - **Testing:** [unit / end-to-end]
 - **Data & storage:** [database, cache, file storage]
