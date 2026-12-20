@@ -36,7 +36,7 @@ Before any code generation or dependency installation:
 ### Phase 2: Devcontainer Configuration
 
 - Update `.devcontainer/Dockerfile` to include the necessary system dependencies and runtimes.
-- Update `.devcontainer/devcontainer.json` to include required features (node 24 already ships, so add python, go, etc. as needed).
+- Update `.devcontainer/devcontainer.json` to include required features (node 26 already ships, so add python, go, etc. as needed).
 - Replace the scaffold placeholders `make doctor` warns about:
   - `{{PROJECT_NAME}}` in the `"name"` property of `devcontainer.json` (so the container is easy to spot in Docker Desktop) and in the `Makefile`'s `APP_NAME` (so any target you add that uses `$(APP_NAME)` won't leak the literal placeholder).
   - `[SECURITY_EMAIL]` in `SECURITY.md` and `CODE_OF_CONDUCT.md`.
