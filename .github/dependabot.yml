@@ -15,6 +15,8 @@ updates:
       actions:
         patterns: ['*']
         group-by: dependency-name
+    cooldown:
+      default-days: 7
 
   # Maintain Docker base images in the root devcontainer and the template
   # payload's devcontainer
@@ -28,6 +30,8 @@ updates:
       docker-images:
         patterns: ['*']
         group-by: dependency-name
+    cooldown:
+      default-days: 7
 
   # Maintain devcontainer features for this repo and the template payload
   - package-ecosystem: 'devcontainers'
@@ -40,6 +44,8 @@ updates:
     groups:
       devcontainer-features:
         patterns: ['*']
+    cooldown:
+      default-days: 7
 
   # Track the repo's own formatting toolchain (prettier in package.json) and
   # the MCP server pins shipped in the payload's .mcp/ manifest.
@@ -49,3 +55,5 @@ updates:
       - '/templates/.mcp'
     schedule:
       interval: 'weekly'
+    cooldown:
+      default-days: 7
