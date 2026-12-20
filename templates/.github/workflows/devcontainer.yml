@@ -28,7 +28,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  # not 'build': ci.yml reports that name, and required checks match on it
+  devcontainer:
     runs-on: ubuntu-latest
 
     steps:

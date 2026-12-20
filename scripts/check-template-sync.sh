@@ -27,6 +27,7 @@ IDENTICAL_PAIRS=(
     .shellcheckrc
     .markdownlint-cli2.jsonc
     .github/workflows/security.yml
+    .github/workflows/pr-title.yml
 )
 
 for rel in "${IDENTICAL_PAIRS[@]}"; do

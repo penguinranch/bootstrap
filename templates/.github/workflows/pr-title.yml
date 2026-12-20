@@ -1,0 +1,32 @@
+name: PR Title
+
+# A squash merge makes the PR title the commit subject on main, and the
+# commit-msg hook never sees that commit. This runs the same hook on the title.
+on:
+  pull_request:
+    branches: ['main']
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+# Cancel redundant runs on the same branch
+concurrency:
+  group: pr-title-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pr-title:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      # the title goes in through env: interpolating it into the script would
+      # let a crafted title run shell on the runner
+      - name: Check the title against the commit-msg hook
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          printf '%s\n' "$PR_TITLE" > "$RUNNER_TEMP/pr-title"
+          bash .githooks/commit-msg "$RUNNER_TEMP/pr-title"

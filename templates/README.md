@@ -27,11 +27,14 @@ Here's what was installed and why:
 │   │   └── feature_request.md #   Feature request template
 │   ├── CODEOWNERS            #    Auto-assigns reviewers for critical paths
 │   ├── PULL_REQUEST_TEMPLATE.md  # Standardized PR checklist
+│   ├── rulesets/
+│   │   └── main.json         #    Importable ruleset: required checks on main
 │   ├── dependabot.yml        #    Grouped, cooled-down dependency update PRs
 │   └── workflows/
 │       ├── ci.yml            #    CI pipeline (runs on PRs and pushes to main)
 │       ├── devcontainer.yml  #    Builds the devcontainer when it changes (tests Dependabot bumps)
-│       └── security.yml      #    Trivy security scanning
+│       ├── pr-title.yml      #    Conventional Commits check on the PR title
+│       └── security.yml      #    Trivy security scanning (push, PR, weekly)
 │
 ├── .githooks/                # 🪝 Git hooks (installed via make setup)
 │   ├── pre-commit            #    Scans staged changes for secrets (gitleaks), then runs make lint
@@ -118,7 +121,15 @@ This walks the interactive setup wizard (Git identity, optional SSH signing key,
 
 > **Note:** If your devcontainer seems to hang after building, or if `git` complains about missing user name and email, run `make doctor` to apply your `.env` values and verify the git hooks.
 
-### 4. Build Something Great
+### 4. Protect `main`
+
+The hooks and workflows only advise until GitHub enforces them. Once the repo is on GitHub and the first PR has run its checks:
+
+1. Go to **Settings → Rules → Rulesets**, open the **New ruleset** dropdown, click **Import a ruleset**, and open `.github/rulesets/main.json`. It blocks force pushes and deletion of `main`, and makes the `build`, `Trivy Security Scan` and `pr-title` jobs required, so every change lands through a PR that passed them.
+2. If you rename a job or add one that should gate merges, edit the ruleset's required checks to match. A required check that no workflow reports blocks every merge.
+3. In **Settings → Advanced Security**, turn on Dependabot alerts, secret scanning and push protection.
+
+### 5. Build Something Great
 
 Start developing! Use the universal `Makefile` targets:
 
