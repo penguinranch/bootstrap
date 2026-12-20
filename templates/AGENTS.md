@@ -121,7 +121,7 @@ When adding or modifying automation scripts for the devcontainer, you must adher
 ## 🏗 Coding Standards
 
 - **Linting & Secrets:** Run `make format` before committing. It does nothing until you add prettier or your stack's formatter. The pre-commit hook (`.githooks/pre-commit`) scans staged changes for secrets with gitleaks and runs `make lint` automatically. If gitleaks flags a real secret, move it to `.env`. Only use a `gitleaks:allow` comment for genuine false positives.
-- **Conventional Commits:** All commit messages must follow [Conventional Commits](https://www.conventionalcommits.org/) format: `<type>[optional scope]: <description>`. Put `!` after the type or scope to mark a breaking change (e.g., `feat(api)!: drop v1 endpoints`). The commit-msg hook enforces this. Valid types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
+- **Conventional Commits:** All commit messages must follow [Conventional Commits](https://www.conventionalcommits.org/) format: `<type>[optional scope]: <description>`. Put `!` after the type or scope to mark a breaking change (e.g., `feat(api)!: drop v1 endpoints`). The commit-msg hook enforces this, and the `pr-title` workflow runs the same hook on every PR title, because a squash merge makes the title the commit subject on `main`. Valid types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
 - **Testing:** Always use the language-appropriate testing framework. Do not report a task as "Done" until tests pass, verified against the actual test output from this session rather than assumed (see Working Judgment).
 - **Git Branching:** Work in scoped branches:
   - `feat/...` for new features.

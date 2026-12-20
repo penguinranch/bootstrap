@@ -53,6 +53,7 @@ The `commit-msg` hook enforces this automatically.
 
 ### 6. Submit a Pull Request
 
+- Give the PR a Conventional Commits title. A squash merge makes the title the commit subject on `main`, and the `pr-title` workflow checks it with the same hook
 - Fill out the PR template completely
 - Make sure CI passes
 - Update `CHANGELOG.md` with a summary of what changed
