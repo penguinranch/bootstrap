@@ -35,7 +35,7 @@ A few checked-in files do the nagging for you:
 - **`.editorconfig`**: One indent and whitespace standard for every editor that reads it (VS Code gets the extension from the recommended list). Line endings are pinned separately in `.gitattributes`.
 - **`Makefile`**: A universal task runner. Whether the project runs on npm, Go or pytest under the hood, developers run `make test` or `make dev` (once they're wired to your stack during the kickoff). `make help` lists every target, and `make doctor` runs an environment health check.
 - **`CODEOWNERS`**: Routes `docs/` changes to tech leads, and `.github/workflows/` and `.devcontainer/` changes to DevOps. Swap the placeholder team slugs for real teams. Reviews only become required if branch protection has "Require review from Code Owners" turned on.
-- **`dependabot.yml`**: Pre-configured to open PRs that keep dependencies (GitHub Actions, Docker images, devcontainer features) up to date. For vulnerability alerts, turn on Dependabot alerts in the repo settings. The shipped Trivy workflow also scans the repo filesystem for CRITICAL/HIGH vulnerabilities on pushes and PRs to `main`.
+- **`dependabot.yml`**: Pre-configured to open PRs that keep dependencies (GitHub Actions, Docker images, devcontainer features) up to date: one grouped PR per ecosystem, and only for releases at least a week old. For vulnerability alerts, turn on Dependabot alerts in the repo settings. The shipped Trivy workflow also scans the repo filesystem for CRITICAL/HIGH vulnerabilities on pushes and PRs to `main`.
 
 ---
 

@@ -70,8 +70,15 @@ Update the documents at these moments. Do not wait to be asked:
 
 ### Additional Rules
 
-1. **Automate Security & Updates:** When determining the initial tech stack or adding new languages/frameworks, you must automatically create or update `.github/dependabot.yml` to reflect the chosen package ecosystems (e.g., `npm`, `pip`, `gomod`, `docker`, `github-actions`).
+1. **Automate Security & Updates:** When determining the initial tech stack or adding new languages/frameworks, you must automatically create or update `.github/dependabot.yml` to reflect the chosen package ecosystems (e.g., `npm`, `pip`, `gomod`, `docker`, `github-actions`). Give every entry you add the settings the shipped entries carry:
+   - **One `groups` block per entry** (`patterns: ['*']`), so a week of bumps arrives as one PR per ecosystem. Ungrouped PRs that touch the same lockfile conflict with each other as each one merges. Split a group only when the developer asks, for example with `update-types` to keep major versions apart.
+   - **A `cooldown` of `default-days: 7`**, so a release that is pulled or flagged in its first week never reaches a PR. The cooldown delays version updates only. Security updates still arrive at once.
+   - **A directory that holds the manifest.** Dependabot errors on every scan of an ecosystem registered for a directory with no manifest.
+   - **A security scan that reports advisories for the ecosystem.** The shipped `.github/workflows/security.yml` runs Trivy, and Trivy can parse a lockfile and still report nothing. For each ecosystem you add, scan a lockfile that pins a release with a published advisory and confirm that the scan fails. If the scan passes, add the ecosystem's own audit command as a job in `security.yml` and confirm that the job fails on the same lockfile. Known gap, verified 2026-12-20: Trivy reported 0 findings on a `mix.lock` with a release affected by EEF-CVE-2026-151446, and `mix hex.audit` reported the advisory and exited 1. For Elixir, the job runs `mix deps.get --check-locked` and then `mix hex.audit`, in that order. Without fetched deps, `mix hex.audit` exits 1 and audits nothing.
 2. **Universal Task Interface:** Once the stack is picked, map its commands (e.g., `npm test` or `go build`) onto `make test`, `make build`, `make dev`. See Universal Make Interface below. The shipped `.github/workflows/ci.yml` already runs `make lint` and `make test`, so mapping the stack is enough.
+3. **Every Dependency Has a Usage Test:** CI is the first reviewer of a Dependabot bump, and often the only one. A check that only proves a dependency installs is not enough: it must exercise the way the project uses it. When you add a dependency, add the check in the matching place:
+   - anything inside the container (a devcontainer feature, a base image, a CLI the scripts call): an assertion in the `runCmd` of `.github/workflows/devcontainer.yml`, which builds the container on every change to it
+   - everything else: a test that `make test` runs
 
 ## 🎛 Universal Make Interface
 
