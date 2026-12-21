@@ -78,6 +78,14 @@ lint: ## Run code formatting & linting
 	else \
 		echo "❌ shellcheck missing: it ships in the devcontainer image, so rebuild the container." && exit 1; \
 	fi
+	@echo "🔍 Linting workflows..."
+	@if command -v actionlint >/dev/null 2>&1; then \
+		if ls .github/workflows/*.yml >/dev/null 2>&1; then \
+			actionlint .github/workflows/*.yml || (echo "❌ actionlint failed. Fix the errors above." && exit 1); \
+		fi; \
+	else \
+		echo "❌ actionlint missing: it ships in the devcontainer image, so rebuild the container." && exit 1; \
+	fi
 	@echo "🔍 Checking file formatting..."
 	@if [ -x node_modules/.bin/prettier ]; then \
 		./node_modules/.bin/prettier --check . || (echo "❌ Formatting check failed. Run 'make format' to fix." && exit 1); \

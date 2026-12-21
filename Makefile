@@ -85,6 +85,12 @@ lint: ensure-toolchain ## Run code formatting & linting
 	else \
 		echo "⚠️  shellcheck not found: skipping (CI still enforces it)."; \
 	fi
+	@echo "🔍 Linting workflows..."
+	@if command -v actionlint >/dev/null 2>&1; then \
+		actionlint .github/workflows/*.yml templates/.github/workflows/*.yml || (echo "❌ actionlint failed. Fix the errors above." && exit 1); \
+	else \
+		echo "⚠️  actionlint not found: skipping (CI still enforces it)."; \
+	fi
 	@echo "🔍 Checking file formatting..."
 	@if [ -x node_modules/.bin/prettier ]; then \
 		npm run --silent format:check || (echo "❌ Formatting check failed. Run 'make format' to fix." && exit 1); \
