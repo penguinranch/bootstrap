@@ -24,6 +24,7 @@
     "gomod",
     "gpgsign",
     "gsub",
+    "katex",
     "makefiles",
     "mechatroner",
     "mktemp",
