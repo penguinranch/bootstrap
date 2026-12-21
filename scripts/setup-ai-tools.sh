@@ -17,8 +17,9 @@ safe_export_env .env
 # opens bump PRs for it, so those pins stay current. Nothing watches a pin for
 # these two CLIs: they ship several releases a week, so a pin here would rot
 # silently and hand out a stale CLI. The MCP servers are pinned because an agent
-# launches them on every session with the host Docker socket in reach. These two
-# are installed once, into the container, by a developer running setup.
+# launches them on every session with the workspace and its credentials in
+# reach. These two are installed once, into the container, by a developer
+# running setup.
 
 # Optional, third-party, and NOT installed by default: see
 # install_gemini_extensions below.
@@ -29,8 +30,8 @@ GEMINI_EXTENSIONS=(
 )
 
 # These pull code from repositories outside this project into a container that
-# has the host Docker socket mounted, so the trust prompt is the only thing
-# standing between a compromised extension and the host. It is left for a human
+# holds the workspace and its credentials, so the trust prompt is the only thing
+# standing between a compromised extension and them. It is left for a human
 # to answer: '--consent' used to auto-grant it from postCreateCommand, where
 # nobody was watching.
 install_gemini_extensions() {

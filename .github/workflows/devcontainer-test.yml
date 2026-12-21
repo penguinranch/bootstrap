@@ -42,7 +42,7 @@ jobs:
             gh --version
             git --version
             getent passwd "$(id -un)" | grep -q '/zsh$' || { echo "zsh is not the default shell"; exit 1; }
-            docker info
+            if command -v docker; then echo "docker is in the image, but the host socket is opt-in"; exit 1; fi
 
   build-template:
     runs-on: ubuntu-latest
@@ -68,6 +68,4 @@ jobs:
             command -v actionlint
             test -x .mcp/node_modules/.bin/playwright-mcp
             test -x .mcp/node_modules/.bin/chrome-devtools-mcp
-            docker --version
-            docker compose version
-            docker info
+            if command -v docker; then echo "docker is in the image, but the host socket is opt-in"; exit 1; fi
