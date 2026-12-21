@@ -27,6 +27,22 @@ RUN arch="$(dpkg --print-architecture)" \
     && tar -xzf /tmp/gitleaks.tar.gz -C /usr/local/bin gitleaks \
     && rm /tmp/gitleaks.tar.gz
 
+# actionlint backs the workflow step of 'make lint'; checksums come from the
+# release's actionlint_<version>_checksums.txt
+ARG ACTIONLINT_VERSION=1.7.12
+ARG ACTIONLINT_SHA256_AMD64=8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+ARG ACTIONLINT_SHA256_ARM64=325e971b6ba9bfa504672e29be93c24981eeb1c07576d730e9f7c8805afff0c6
+RUN arch="$(dpkg --print-architecture)" \
+    && case "$arch" in \
+        amd64) sha="${ACTIONLINT_SHA256_AMD64}" ;; \
+        arm64) sha="${ACTIONLINT_SHA256_ARM64}" ;; \
+        *) echo "unsupported architecture: ${arch}" >&2; exit 1 ;; \
+    esac \
+    && curl -fsSL -o /tmp/actionlint.tar.gz "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_${arch}.tar.gz" \
+    && echo "${sha}  /tmp/actionlint.tar.gz" | sha256sum -c - \
+    && tar -xzf /tmp/actionlint.tar.gz -C /usr/local/bin actionlint \
+    && rm /tmp/actionlint.tar.gz
+
 # Claude Code and Gemini CLI state each persist on a named volume (see
 # devcontainer.json mounts; Claude's dir is additionally pointed here via
 # CLAUDE_CONFIG_DIR). Pre-create the dirs owned by vscode so the fresh volumes

@@ -81,7 +81,7 @@ elif [ "$prompt_root" != "$prompt_tmpl" ]; then
     fail=1
 fi
 
-# The gitleaks version AND its checksums must match across both devcontainer
+# Each pinned tool's version AND its checksums must match across both devcontainer
 # Dockerfiles. Checking only the version let a stale
 # checksum through: the Docker build then fails at 'sha256sum -c' in a
 # downstream project instead of failing here, where it can be fixed.
@@ -104,7 +104,7 @@ check_pin() {
         fail=1
     fi
     if [ -n "$val_a" ] && [ -n "$val_b" ] && [ "$val_a" != "$val_b" ]; then
-        echo "❌ gitleaks $label differs: $file_a=$val_a $file_b=$val_b"
+        echo "❌ $label differs: $file_a=$val_a $file_b=$val_b"
         fail=1
     fi
 }
@@ -112,9 +112,12 @@ check_pin() {
 ROOT_DF=.devcontainer/Dockerfile
 TMPL_DF=templates/.devcontainer/Dockerfile
 
-check_pin version "$ROOT_DF" GITLEAKS_VERSION "$TMPL_DF" GITLEAKS_VERSION
-check_pin x64-checksum "$ROOT_DF" GITLEAKS_SHA256_X64 "$TMPL_DF" GITLEAKS_SHA256_X64
-check_pin arm64-checksum "$ROOT_DF" GITLEAKS_SHA256_ARM64 "$TMPL_DF" GITLEAKS_SHA256_ARM64
+check_pin "gitleaks version" "$ROOT_DF" GITLEAKS_VERSION "$TMPL_DF" GITLEAKS_VERSION
+check_pin "gitleaks x64-checksum" "$ROOT_DF" GITLEAKS_SHA256_X64 "$TMPL_DF" GITLEAKS_SHA256_X64
+check_pin "gitleaks arm64-checksum" "$ROOT_DF" GITLEAKS_SHA256_ARM64 "$TMPL_DF" GITLEAKS_SHA256_ARM64
+check_pin "actionlint version" "$ROOT_DF" ACTIONLINT_VERSION "$TMPL_DF" ACTIONLINT_VERSION
+check_pin "actionlint amd64-checksum" "$ROOT_DF" ACTIONLINT_SHA256_AMD64 "$TMPL_DF" ACTIONLINT_SHA256_AMD64
+check_pin "actionlint arm64-checksum" "$ROOT_DF" ACTIONLINT_SHA256_ARM64 "$TMPL_DF" ACTIONLINT_SHA256_ARM64
 
 # The two AGENTS.md files share two sections and drifted once already (2026-09).
 # Engineering Philosophy must match verbatim. The Orchestrator sections carry

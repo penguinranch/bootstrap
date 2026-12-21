@@ -35,6 +35,7 @@ jobs:
             make lint
             make test-toolchain
             command -v gitleaks
+            command -v actionlint
             pinned_node=$(grep -o '"version": "[0-9]*"' .devcontainer/devcontainer.json | grep -o '[0-9]*')
             node_major=$(node -p 'process.versions.node.split(".")[0]')
             [ "$node_major" = "$pinned_node" ] || { echo "node $node_major, but the feature pins $pinned_node"; exit 1; }
@@ -64,6 +65,7 @@ jobs:
             git --version
             getent passwd "$(id -un)" | grep -q '/zsh$' || { echo "zsh is not the default shell"; exit 1; }
             command -v gitleaks
+            command -v actionlint
             test -x .mcp/node_modules/.bin/playwright-mcp
             test -x .mcp/node_modules/.bin/chrome-devtools-mcp
             docker --version

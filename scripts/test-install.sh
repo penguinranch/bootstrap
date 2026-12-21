@@ -129,6 +129,7 @@ make lint | tee "$WORK_DIR/lint.log"
 # 'make lint' is what the pre-commit hook runs, so leaving it unchecked is
 # how the scaffold's lint target once regressed to a no-op that still passed
 grep -q "Linting shell scripts" "$WORK_DIR/lint.log" || fail "scaffold lint skipped shellcheck"
+grep -q "Linting workflows" "$WORK_DIR/lint.log" || fail "scaffold lint skipped actionlint"
 echo "✅ make help, make doctor-ci and make lint run in a fresh scaffold."
 
 echo ""
@@ -509,6 +510,17 @@ if LINT_OUTPUT=$(make lint 2>&1); then
 fi
 rm scripts/broken.sh
 echo "✅ Scaffold lint gate rejects a broken shell script."
+
+echo ""
+echo "🧪 Scaffold lint gate fails on a broken workflow"
+printf 'on: push\njobs:\n  broken:\n    runs-on: ubuntu-latest\n    step: []\n' > .github/workflows/broken.yml
+if LINT_OUTPUT=$(make lint 2>&1); then
+    echo "$LINT_OUTPUT"
+    fail "make lint should fail on a workflow actionlint rejects"
+fi
+echo "$LINT_OUTPUT" | grep -q "broken.yml" || fail "make lint failed without actionlint naming broken.yml"
+rm .github/workflows/broken.yml
+echo "✅ Scaffold lint gate rejects a broken workflow."
 
 echo ""
 echo "✅ Install e2e passed."
