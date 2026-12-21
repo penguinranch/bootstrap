@@ -174,5 +174,18 @@ Run `make help` for the full list.
 
 - **Container not building?** Check that Docker Desktop is running and you have enough disk space.
 - **AI CLIs (Gemini / Claude) missing?** Run `make ai-tools` inside the container.
+- **No `docker` command in the container?** That is the default. See "Docker inside the container" below.
 - **Line-ending errors on Windows?** Run `git config --global core.autocrlf false` and re-clone.
 - **Something else?** Check the [bootstrap repo](https://github.com/penguinranch/bootstrap) for the latest docs and troubleshooting tips.
+
+### Docker inside the container
+
+The devcontainer ships without the `docker` command and without the host's Docker socket. Anything that can reach that socket can start a container that mounts your home directory, so an AI agent, an MCP server or an npm install script would have root on your machine.
+
+If the project needs Docker (Compose for a database, Testcontainers, image builds), add this to `features` in `.devcontainer/devcontainer.json` and rebuild the container:
+
+```json
+"ghcr.io/devcontainers/features/docker-outside-of-docker:1": { "moby": false }
+```
+
+That gives everything in the container control of the host's Docker daemon, so make it a decision and not a default. `docker-in-docker` is the other option. It keeps the host's containers out of reach, but it runs the devcontainer privileged, which is also a weak boundary.

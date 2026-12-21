@@ -12,10 +12,7 @@
     "ghcr.io/devcontainers/features/node:2": {
       "version": "26"
     },
-    "ghcr.io/devcontainers/features/github-cli:1": {},
-    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
-      "moby": false
-    }
+    "ghcr.io/devcontainers/features/github-cli:1": {}
   },
   "mounts": [
     "source=claude-code-config-${devcontainerId},target=/home/vscode/.claude,type=volume",
@@ -31,7 +28,6 @@
         "redhat.vscode-yaml",
         "bierner.markdown-mermaid",
         "mechatroner.rainbow-csv",
-        "ms-azuretools.vscode-docker",
         "github.vscode-github-actions",
         "github.vscode-pull-request-github",
         "streetsidesoftware.code-spell-checker-cspell-bundled-dictionaries",

@@ -39,3 +39,4 @@ This project includes several security-by-default features:
 - A failed scan blocks a merge only when its job is a required status check. `.github/rulesets/main.json` holds a ruleset that makes the CI, security scan and PR title jobs required on `main` and blocks force pushes and deletion. It does nothing until you import it: see "Protect `main`" in the README.
 - Secret scanning and push protection are repo settings, and they are off until you turn them on (Settings → Advanced Security). The pre-commit secret scan runs only on a machine that has the hooks installed, and `git commit --no-verify` skips it.
 - Pre-commit hooks scan for secrets and run lint before every commit.
+- The devcontainer has no access to the host's Docker daemon. Adding the `docker-outside-of-docker` feature gives every process in the container, AI agents included, root on the host. See "Docker inside the container" in the README before you add it.

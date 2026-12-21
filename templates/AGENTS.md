@@ -37,6 +37,7 @@ Before any code generation or dependency installation:
 
 - Update `.devcontainer/Dockerfile` to include the necessary system dependencies and runtimes.
 - Update `.devcontainer/devcontainer.json` to include required features (node 26 already ships, so add python, go, etc. as needed).
+- **Do not add a Docker feature on your own.** The container has no `docker` command by design: the host Docker socket gives everything in the container, you included, root on the developer's machine. If the stack needs Docker (Compose, Testcontainers, image builds), explain that trade-off, point to "Docker inside the container" in the README, and add `docker-outside-of-docker` only after the developer says yes.
 - Replace the scaffold placeholders `make doctor` warns about:
   - `{{PROJECT_NAME}}` in the `"name"` property of `devcontainer.json` (so the container is easy to spot in Docker Desktop) and in the `Makefile`'s `APP_NAME` (so any target you add that uses `$(APP_NAME)` won't leak the literal placeholder).
   - `[SECURITY_EMAIL]` in `SECURITY.md` and `CODE_OF_CONDUCT.md`.

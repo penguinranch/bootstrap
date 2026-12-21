@@ -249,8 +249,7 @@ if command -v docker &> /dev/null; then
         ISSUES=$((ISSUES + 1))
     fi
 else
-    log_warn "docker not installed."
-    ISSUES=$((ISSUES + 1))
+    log_info "docker not installed: access to the host Docker daemon is opt-in."
 fi
 
 # --- Summary ---
