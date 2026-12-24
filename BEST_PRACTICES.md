@@ -17,6 +17,7 @@ Starting a brand-new project? Stop here and follow the [README](README.md) inste
 4. **Adopt in tier order.** Tier 1 fits any project with zero restructuring. Stop at whatever tier matches the project's appetite.
 5. **Replace placeholders** as you copy: `{{PROJECT_NAME}}` (devcontainer.json and the Makefile's `APP_NAME`), `[SECURITY_EMAIL]` (SECURITY.md and CODE_OF_CONDUCT.md), `[Year]` / `[Full Name]` ([LICENSE](templates/LICENSE)), and the `@core-maintainers` / `@tech-leads` / `@devops` team slugs (CODEOWNERS).
 6. **Record the source commit.** Resolve it with `git ls-remote https://github.com/penguinranch/bootstrap main` before fetching (or fetch from `.../bootstrap/<sha>/templates/<path>` instead of `main`, so the files match the commit). Put it in the adoption PR body, or in a `.bootstrap-version` file with `commit=<sha>` and `installed=<YYYY-MM-DD>` lines. That's the format `make bootstrap-sync` reads, and a future standards sync can start from that commit instead of re-auditing everything.
+7. **Report template problems upstream.** When a file below is broken, out of date, or missing something every project would need, open an issue on [penguinranch/bootstrap](https://github.com/penguinranch/bootstrap/issues/new/choose) with the Template Bug or Template Gap form, rather than only fixing it locally. Problems in the adopting project's own code stay in that project's tracker. Agents draft the issue and wait for the developer's approval before opening it.
 
 ---
 

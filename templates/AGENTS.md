@@ -103,6 +103,38 @@ When the developer asks for a standards refresh (or you are doing broader repo m
 2. Propose the relevant updates to the developer. Templates are a starting point. Apply upstream changes with judgment, never by overwriting local adaptations wholesale. A local diff may be an intentional adaptation.
 3. After syncing, update `commit=` and `installed=` in `.bootstrap-version` to the upstream commit you synced to, and record the sync in the `docs/ARCHITECTURE.md` Decision Log.
 
+## 🐞 Reporting Template Problems Upstream
+
+This project's scaffolding came from [penguinranch/bootstrap](https://github.com/penguinranch/bootstrap). That repository is maintained, and problems in the scaffolding get fixed there for every future project. Report them.
+
+**Route by where the fix belongs, not by where you hit the problem.**
+
+File an issue on `penguinranch/bootstrap` when the problem is in the template itself:
+
+- A scaffolded script, Makefile target, git hook, or workflow fails, or does the wrong thing, before this project changed it.
+- The devcontainer fails to build or start from the scaffolded configuration.
+- `AGENTS.md`, `README.md`, `CONTRIBUTING.md`, or another scaffolded document is wrong, out of date, or contradicts what the tooling does.
+- Something a new project needs is missing from the template, and every project generated from it would have to add the same thing by hand.
+- The installer (`install.sh`) or `make bootstrap-sync` misbehaves.
+
+Keep it in this project's own tracker when the problem is this project's:
+
+- Application code, this project's tests, this project's dependencies.
+- A scaffolded file this project has since modified, where the local change is the cause.
+- A choice this project made on purpose that no longer fits.
+
+If you cannot tell which it is, check whether a brand-new project generated from the template today would hit the same problem. If it would, it is upstream.
+
+**How to file:**
+
+1. Confirm it is not already reported: `gh issue list --repo penguinranch/bootstrap --search "<keywords>" --state all`.
+2. Draft the issue and show it to the developer. Never open one without their explicit approval.
+3. On their approval, open it with `gh issue create --repo penguinranch/bootstrap`, choosing the Template Bug or Template Gap form.
+4. Include the `commit=` value from `.bootstrap-version`, so the maintainer knows which version of the payload you have.
+5. Tell the developer the issue URL, and carry on with the work. A filed issue is a record, not a blocker.
+
+Do not leave a bare `TODO` in the code for a template problem. The template is not this project's to fix, so a note here never reaches the person who can fix it.
+
 ## 🧠 Engineering Philosophy
 
 - **Single Responsibility:** Modules and functions must do one thing well.

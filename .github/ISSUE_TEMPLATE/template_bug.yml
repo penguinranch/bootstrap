@@ -1,0 +1,76 @@
+name: "\U0001F41B Template Bug"
+description: Something the template ships is broken in a generated project
+title: '[TEMPLATE BUG] '
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for problems in the scaffolding itself. Problems in your own project's code belong in your project's tracker.
+  - type: input
+    id: stamp
+    attributes:
+      label: Template commit
+      description: The `commit=` value from your project's `.bootstrap-version`.
+      placeholder: a1b2c3d
+    validations:
+      required: true
+  - type: input
+    id: path
+    attributes:
+      label: Affected file or target
+      placeholder: scripts/doctor.sh, make lint, .devcontainer/Dockerfile
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Generate a project with install.sh
+        2. Run '...'
+        3. See error
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior
+    validations:
+      required: true
+  - type: dropdown
+    id: modified
+    attributes:
+      label: Has your project modified this file since scaffolding?
+      options:
+        - 'No, it is as scaffolded'
+        - 'Yes, but the problem reproduces without the change'
+        - 'Yes, and I am unsure'
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Host OS
+      placeholder: macOS 15, Ubuntu 24.04, Windows 11 WSL
+  - type: dropdown
+    id: container
+    attributes:
+      label: Running in the devcontainer?
+      options:
+        - 'Yes'
+        - 'No'
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Paste relevant output. It is formatted as code, so no backticks are needed.
+      render: shell
