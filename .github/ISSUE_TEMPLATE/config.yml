@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Problem with your own generated project
+    url: https://github.com/penguinranch/bootstrap/blob/main/README.md
+    about: This tracker is for the template only. Problems in your project's own code belong in your project's tracker.
